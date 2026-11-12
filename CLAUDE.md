@@ -1,25 +1,11 @@
-## Workflow: Superpowers + Beads + Templates
+# CLAUDE.md
 
-Before starting ANY task, invoke `template-bridge:unified-workflow` skill to load the full workflow.
+## Claude Code CLI Adapter
 
-### Quick Reference (do NOT skip steps)
-
-1. **Epic** — `bd create -t epic "Goal"` (container for intent + context)
-2. **Brainstorm** — `superpowers:brainstorming` (design before code)
-3. **Plan** — `superpowers:writing-plans` (2-5 min tasks)
-4. **Sub-tasks** — `bd create` for each + `bd dep add` (parent-child, blocks)
-5. **Isolate** — `superpowers:using-git-worktrees` (non-trivial work)
-6. **Implement** — `bd ready` → pick → `bd update --claim` → TDD (RED → GREEN → REFACTOR)
-7. **Review** — `superpowers:requesting-code-review`
-8. **Verify** — `superpowers:verification-before-completion` (evidence before claims)
-9. **Finish** — `superpowers:finishing-a-development-branch`
-10. **Close** — `bd close <epic-id> --reason "Done"`
-
-### Rules
-
-- No production code without a failing test first
-- No completion claims without running verification commands
-- No work without a beads task
-- **Always query Context7 before implementing with any library/framework** (`resolve-library-id` → `query-docs`)
-- Check `template-bridge:template-catalog` when a specialist agent is needed
-- Side quests: `bd create -t bug` + `bd dep add new current --type discovered-from`
+- Target runtime: Claude Code CLI in the VS Code integrated terminal on WSL.
+- Primary workflow comes from global `~/.claude/CLAUDE.md` and the `orchestration-bridge` plugin.
+- For medium/complex, risky, docs-sensitive, delegated, file-changing, or handoff-prone work, use `orchestration-bridge:orchestrator-stage`.
+- Do not use `template-bridge` for new orchestration.
+- Use Docs L1/L2: `@neuledge/context` first with lockfile-routed package/version; Context7 MCP or first-party docs as fallback only when L1 is missing, stale, or insufficient.
+- Use Beads when available for file-changing, delegated, long, or handoff-prone work.
+- Remote push, PR creation, merge, deploy, force-push, and production mutation require repo contract support and current user authorization.
